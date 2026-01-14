@@ -1,0 +1,832 @@
+/* =========================================
+   1. VARIABLES Y RESET GENERAL
+   ========================================= */
+:root {
+    --bg-dark: #0a192f;
+    --bg-card: #112240;
+    --text-main: #ffffff;
+    --text-body: #d1d5db;
+    --text-muted: #94a3b8;
+    --accent: #64ffda; /* Verde Neon Principal */
+    --neon-blue: #00f3ff; /* ADDED: Cyan Eléctrico para Glitch */
+    --accent-warning: #fbbf24;
+    --accent-error: #ef4444;
+    --accent-info: #3b82f6;
+    --accent-success: #10b981;
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Courier New', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-body);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    /* Cursor personalizado estilo mira láser */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="2" fill="%2364ffda"/><circle cx="10" cy="10" r="8" fill="none" stroke="%2364ffda" stroke-width="1"/></svg>'), auto;
+}
+
+/* ADDED: Efecto sutil de líneas de escaneo (Monitor CRT antiguo) */
+body::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.15; /* Muy sutil para no cansar la vista */
+}
+
+/* =========================================
+   2. LOADING SCREEN
+   ========================================= */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.terminal-loader {
+    font-family: var(--font-mono);
+    color: var(--accent);
+}
+
+.loading-text {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+.progress-bar-container {
+    width: 400px;
+    height: 4px;
+    background: rgba(100, 255, 218, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.loading-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   3. SCROLL PROGRESS BAR
+   ========================================= */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    width: 0%;
+    z-index: 10000;
+    box-shadow: 0 0 10px var(--accent);
+    transition: width 0.1s ease;
+}
+
+/* =========================================
+   4. NAVBAR MEJORADO
+   ========================================= */
+.navbar {
+    background: rgba(10, 25, 47, 0.85) !important;
+    backdrop-filter: blur(10px);
+    transition: top 0.3s ease;
+    border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+}
+
+.navbar-brand {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--accent) !important;
+    text-shadow: 0 0 20px var(--accent);
+}
+
+.brand-bracket {
+    color: var(--accent);
+}
+
+.system-status {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-success);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.nav-num {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    margin-right: 5px;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #cbd5e1 !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: var(--accent) !important;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. PARTICLES CANVAS
+   ========================================= */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+/* =========================================
+   6. HERO SECTION - BOOT SEQUENCE
+   ========================================= */
+#boot-sequence {
+    font-family: var(--font-mono);
+    background: rgba(17, 34, 64, 0.5);
+    border: 1px solid rgba(100, 255, 218, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.boot-line {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: bootLine 0.5s ease forwards;
+}
+
+.boot-line:nth-child(1) { animation-delay: 0.2s; }
+.boot-line:nth-child(2) { animation-delay: 0.5s; }
+.boot-line:nth-child(3) { animation-delay: 0.8s; }
+.boot-line:nth-child(4) { animation-delay: 1.1s; }
+
+@keyframes bootLine {
+    to { opacity: 1; }
+}
+
+.boot-check {
+    color: var(--accent-success);
+    margin-right: 10px;
+}
+
+.boot-arrow {
+    color: var(--accent);
+    margin-right: 10px;
+}
+
+.boot-name {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.metrics-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.metric-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.metric-item i {
+    color: var(--accent);
+}
+/* =========================================
+   ESTADO DEL PERFIL (Status Indicator) - CENTRADO
+   ========================================= */
+.profile-status {
+    display: flex;
+    align-items: center;     /* Centrado vertical de punto y texto */
+    justify-content: center; /* <--- ¡ESTA LÍNEA LO CENTRA HORIZONTALMENTE! */
+    gap: 12px;               /* Espacio entre el punto y el texto */
+    margin-top: 25px;        /* Más separación respecto a la foto para que respire */
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: var(--accent-success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-success);
+    animation: pulse-green 2s infinite;
+    flex-shrink: 0; /* Asegura que el punto no se aplaste si falta espacio */
+}
+
+.status-text {
+    font-family: var(--font-mono);
+    color: var(--text-main);
+    /* Los estilos que pediste antes */
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    text-align: center; /* Asegura el centrado si el texto es muy largo y hace salto de línea */
+}
+
+/* Animación de palpitación */
+@keyframes pulse-green {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* =========================================
+   7. ARQUITECTURA DIAGRAM
+   ========================================= */
+.architecture-diagram {
+    position: relative;
+    height: 500px;
+    margin: 50px 0;
+}
+
+.arch-node {
+    position: absolute;
+    width: 200px;
+    background: var(--bg-card);
+    border: 2px solid rgba(100, 255, 218, 0.2);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.arch-node:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(100, 255, 218, 0.3);
+}
+
+#node-backend { top: 20%; left: 10%; }
+#node-cloud { top: 20%; right: 10%; }
+#node-frontend { bottom: 20%; right: 10%; }
+#node-data { bottom: 20%; left: 10%; }
+
+.node-icon {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.node-label {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.node-tech {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.connections-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.connection {
+    stroke: rgba(100, 255, 218, 0.3);
+    stroke-width: 2;
+    stroke-dasharray: 5, 5;
+    animation: dash 20s linear infinite;
+}
+
+/* =========================================
+   8. PERFIL HOLOGRÁFICO (CORREGIDO)
+   ========================================= */
+.profile-container {
+    position: relative;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+}
+
+.profile-img {
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    border: none;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 243, 255, 0.2),
+        0 0 0 3px rgba(0, 243, 255, 0.3),
+        0 0 30px rgba(0, 243, 255, 0.5),
+        0 0 60px rgba(0, 243, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.profile-container:hover .profile-img {
+    transform: scale(1.03);
+    box-shadow: 
+        inset 0 0 30px rgba(0, 243, 255, 0.4),
+        0 0 0 3px var(--neon-blue),
+        0 0 50px rgba(0, 243, 255, 0.7),
+        0 0 100px rgba(0, 243, 255, 0.2);
+}
+
+/* Capas Glitch */
+.glitch-layers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.glitch-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Asegúrate de que esta ruta sea correcta en tu carpeta de proyecto */
+    background: url('assets/foto-perfil.jpg') no-repeat center center;
+    background-size: cover;
+    opacity: 0;
+    mix-blend-mode: hard-light;
+    border-radius: 50%;
+}
+
+/* ADDED: Activación de animaciones */
+.profile-container:hover .glitch-layer:nth-child(1) {
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+.profile-container:hover .glitch-layer:nth-child(2) {
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+/* ADDED: Keyframes del Glitch */
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); opacity: 0.8; }
+    20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); opacity: 0.8; }
+    40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); opacity: 0.8; }
+    60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); opacity: 0.8; }
+    80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); opacity: 0.8; }
+    100% { clip-path: inset(30% 0 20% 0); transform: translate(1px, -1px); opacity: 0.8; }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); opacity: 0.8; }
+    20% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); opacity: 0.8; }
+    40% { clip-path: inset(30% 0 20% 0); transform: translate(2px, 1px); opacity: 0.8; }
+    60% { clip-path: inset(15% 0 80% 0); transform: translate(-1px, -2px); opacity: 0.8; }
+    80% { clip-path: inset(55% 0 10% 0); transform: translate(1px, 2px); opacity: 0.8; }
+    100% { clip-path: inset(40% 0 30% 0); transform: translate(-2px, 1px); opacity: 0.8; }
+}
+
+@keyframes dash {
+    to { stroke-dashoffset: -1000; }
+}
+
+/* =========================================
+   9. GIT TIMELINE
+   ========================================= */
+.git-timeline {
+    position: relative;
+    padding-left: 50px;
+}
+
+.git-timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent-info));
+}
+
+.commit-item {
+    position: relative;
+    margin-bottom: 60px;
+    padding: 30px;
+    background: var(--bg-card);
+    border: 1px solid rgba(100, 255, 218, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.commit-item::before {
+    content: '';
+    position: absolute;
+    left: -43px;
+    top: 40px;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border: 3px solid var(--bg-dark);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.commit-item:hover {
+    transform: translateX(10px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 40px rgba(100, 255, 218, 0.2);
+}
+
+.commit-hash {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.commit-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.commit-branch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent-info);
+}
+
+.commit-tags {
+    display: flex;
+    gap: 8px;
+}
+
+.tag {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.tag-warning { background: rgba(251, 191, 36, 0.2); color: var(--accent-warning); }
+.tag-info { background: rgba(59, 130, 246, 0.2); color: var(--accent-info); }
+.tag-success { background: rgba(16, 185, 129, 0.2); color: var(--accent-success); }
+.tag-error { background: rgba(239, 68, 68, 0.2); color: var(--accent-error); }
+.tag-cloud { background: rgba(100, 255, 218, 0.2); color: var(--accent); }
+.tag-security { background: rgba(147, 51, 234, 0.2); color: #a78bfa; }
+.tag-education { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+.tag-mobile { background: rgba(34, 211, 238, 0.2); color: #22d3ee; }
+
+.commit-message h4 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.commit-message p {
+    color: var(--text-body);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.commit-diff {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.diff-stats {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    display: flex;
+    gap: 15px;
+}
+
+/* =========================================
+   10. SKILLS RADAR & BARS
+   ========================================= */
+.radar-container {
+    padding: 40px;
+}
+
+.skills-breakdown {
+    padding: 20px;
+}
+
+.skill-category {
+    margin-bottom: 30px;
+}
+
+.skill-category h4 {
+    color: var(--text-main);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-bar {
+    position: relative;
+    height: 8px;
+    background: rgba(100, 255, 218, 0.1);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-info));
+    border-radius: 4px;
+    transition: width 1.5s ease;
+    box-shadow: 0 0 10px var(--accent);
+    width: 0 !important;
+}
+
+.skill-bar-fill.animated {
+    width: var(--width) !important;
+}
+
+.skill-percentage {
+    position: absolute;
+    right: 0;
+    top: -25px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   11. TERMINAL INTERACTIVA
+   ========================================= */
+.terminal-window {
+    max-width: 700px;
+    background: #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-mono);
+}
+
+.terminal-header {
+    background: #2d2d2d;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.terminal-button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.terminal-button.close { background: #ff5f56; }
+.terminal-button.minimize { background: #ffbd2e; }
+.terminal-button.maximize { background: #27c93f; }
+
+.terminal-title {
+    margin-left: auto;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.terminal-body {
+    padding: 20px;
+    min-height: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#terminal-output {
+    margin-bottom: 20px;
+}
+
+.terminal-line {
+    color: #d4d4d4;
+    margin-bottom: 5px;
+    line-height: 1.6;
+}
+
+.terminal-line.success { color: var(--accent-success); }
+.terminal-line.error { color: var(--accent-error); }
+.terminal-line.warning { color: var(--accent-warning); }
+.terminal-line.info { color: var(--accent-info); }
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.terminal-prompt {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #d4d4d4;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    outline: none;
+}
+
+.terminal-cursor {
+    color: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.terminal-hints code {
+    background: rgba(100, 255, 218, 0.1);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+}
+
+/* =========================================
+   12. UTILIDADES
+   ========================================= */
+.section-padding { padding: 100px 0; }
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main) !important;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+}
+
+.section-title span {
+    color: var(--accent);
+    margin-right: 10px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 1px;
+    background: #233554;
+    margin-left: 20px;
+}
+
+.text-accent { color: var(--accent) !important; }
+.text-muted { color: var(--text-muted) !important; }
+
+.btn-outline-accent {
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    transition: all 0.3s;
+    font-family: var(--font-mono);
+}
+
+.btn-outline-accent:hover {
+    background: rgba(100, 255, 218, 0.1);
+    color: var(--accent);
+    box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+    color: var(--text-muted);
+    border: 2px solid var(--text-muted);
+    transition: all 0.3s;
+    font-family: var(--font-mono);
+}
+
+.btn-outline-secondary:hover {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-muted);
+    transform: translateY(-2px);
+}
+
+.social-icons a {
+    color: var(--text-muted);
+    font-size: 2rem;
+    margin: 0 15px;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+    transform: translateY(-5px);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .architecture-diagram { height: 800px; }
+    .arch-node { width: 150px; padding: 20px 15px; }
+    #node-backend { top: 5%; left: 5%; }
+    #node-cloud { top: 35%; right: 5%; }
+    #node-frontend { bottom: 35%; left: 5%; }
+    #node-data { bottom: 5%; right: 5%; }
+    .system-status { display: none; }
+    .progress-bar-container { width: 250px; }
+}

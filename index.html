@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexandro Arana | Ing. de Sistemas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar-example" data-bs-offset="100">
+
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="terminal-loader">
+                <div class="loading-text">Compiling portfolio...</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill"></div>
+                </div>
+                <div class="loading-stats">
+                    <span id="load-percent">0%</span>
+                    <span id="load-status">Initializing...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scroll-progress"></div>
+
+    <nav id="navbar-example" class="navbar navbar-expand-lg fixed-top navbar-dark blur-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="brand-bracket">&lt;</span>ADPAS<span class="brand-bracket"> /&gt;</span>
+            </a>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span class="status-text">System Online</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#inicio"><span class="nav-num">01.</span> Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experiencia"><span class="nav-num">02.</span> Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills"><span class="nav-num">03.</span> Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto"><span class="nav-num">04.</span> Terminal</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link cv-download" href="assets/CV-Alexandro-Arana.pdf" download title="Descargar CV">
+                            <i class="fas fa-file-download"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <section id="inicio" class="d-flex align-items-center min-vh-100">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div id="boot-sequence" class="mb-4">
+                        <div class="boot-line"><span class="boot-check">✓</span> Loading core modules...</div>
+                        <div class="boot-line"><span class="boot-check">✓</span> Initializing AWS services...</div>
+                        <div class="boot-line"><span class="boot-check">✓</span> Mounting backend frameworks...</div>
+                        <div class="boot-line"><span class="boot-arrow">→</span> Ready: <span class="boot-name">ALEXANDRO ARANA</span></div>
+                    </div>
+
+                    <h5 class="text-accent mb-3">Hola, mi nombre es</h5>
+                    <h1 class="display-1 fw-bold text-light mb-2">Alexandro Arana</h1>
+                    
+                    <h2 class="display-4 fw-bold text-secondary-light mb-4">Ingeniero de Sistemas.</h2>
+                    
+                    <div class="metrics-container mb-4">
+                        <div class="metric-item">
+                            <i class="fas fa-server"></i>
+                            <span>Uptime: <span id="uptime">99.9%</span></span>
+                        </div>
+                        <div class="metric-item">
+                            <i class="fas fa-cloud"></i>
+                            <span>Services: <span class="text-success">Active</span></span>
+                        </div>
+                        <div class="metric-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Region: Lima, PE</span>
+                        </div>
+                    </div>
+
+                    <p class="lead text-muted mb-5 mw-75">
+                        Experiencia trabajando con sistemas legacy y arquitecturas Cloud. <br>
+                        <span class="text-accent" id="typing-effect"></span>
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#experiencia" class="btn btn-outline-accent btn-lg px-4 py-2 me-3">Ver Proyectos</a>
+                        <a href="assets/CV-Alexandro-Arana.pdf" download class="btn btn-outline-secondary btn-lg px-4 py-2 me-3">
+                            <i class="fas fa-download me-2"></i>Descargar CV
+                        </a>
+                        <a href="#contacto" class="btn btn-outline-info btn-lg px-4 py-2">$ contact --help</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 text-center mb-5 mb-lg-0">
+                    <div style="padding: 10px;"> 
+
+                        <div class="profile-container">
+                            <div class="glitch-layers">
+                                <div class="glitch-layer"></div>
+                                <div class="glitch-layer"></div>
+                            </div>
+
+                            <img src="assets/foto-perfil.jpg" alt="Alexandro Arana" class="profile-img">
+                        </div>
+                    
+                        <div class="profile-status">
+                            <span class="status-indicator"></span>
+                            <span class="status-text">Available for opportunities</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="section-padding">
+        <div class="container">
+            <h2 class="section-title mb-5"><span class="text-accent">02.</span> git log --projects</h2>
+            
+            <div class="git-timeline">
+                
+                <div class="commit-item" data-hash="a3f5b21">
+                    <div class="commit-hash">feat/visa-flotas</div>
+                    <div class="commit-date">2025 - Actualidad</div>
+                    <div class="commit-branch">
+                        <i class="fas fa-code-branch"></i> main
+                        <span class="commit-tags">
+                            <span class="tag tag-warning">production</span>
+                            <span class="tag tag-info">fintech</span>
+                        </span>
+                    </div>
+                    <div class="commit-message">
+                        <h4><i class="far fa-building"></i> Ecosistema Visa Flotas & Integración Cloud</h4>
+                        <p>Gestión integral y mantenimiento del ecosistema de "Visa Flotas", una plataforma crítica basada en servidores y bases de datos legacy (Java 5/6). Mi labor consiste en asegurar la continuidad operativa de todo el sistema, implementando nuevas interfaces y funcionalidades sobre una arquitectura robusta ya establecida. Actualmente, lidero el soporte técnico y preparo el terreno (roadmap) para una futura estrategia de migración a la nube.</p>
+                        <div class="commit-diff">
+                            <div class="diff-stats">
+                                <span class="tag-cloud me-2">Java Legacy Ecosystem</span>
+                                <span class="tag-cloud me-2">Critical Infrastructure</span>
+                                <span class="tag-cloud">Fleet Management</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="commit-item" data-hash="b7e9c43">
+                    <div class="commit-hash">feat/mobile-app</div>
+                    <div class="commit-date">2025 - 2026</div>
+                    <div class="commit-branch">
+                        <i class="fas fa-code-branch"></i> release/v1.0
+                        <span class="commit-tags">
+                            <span class="tag tag-success">mobile</span>
+                            <span class="tag tag-cloud">full-stack</span>
+                        </span>
+                    </div>
+                    <div class="commit-message">
+                        <h4><i class="fas fa-mobile-alt text-accent me-2"></i> GameLearn: App Móvil EdTech</h4>
+                        <p>Desarrollo integral (End-to-End) de una aplicación móvil educativa como proyecto de tesis. Estuve a cargo del ciclo completo de construcción: desde el diseño de la arquitectura del backend y APIs, hasta la interfaz de usuario y la lógica de gamificación. Este proyecto me permitió aplicar y validar conocimientos de ingeniería de software en la creación de un producto funcional desde cero.</p>
+                        <div class="commit-diff">
+                            <div class="diff-stats">
+                                <span class="tag-mobile me-2">Mobile Dev</span>
+                                <span class="tag-mobile me-2">Product Lifecycle</span>
+                                <span class="tag-mobile">UX/UI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="commit-item" data-hash="c2d4a56">
+                    <div class="commit-hash">doc/requirements</div>
+                    <div class="commit-date">Late 2025</div>
+                    <div class="commit-branch">
+                        <i class="fas fa-code-branch"></i> feature/analysis
+                        <span class="commit-tags">
+                            <span class="tag tag-info">planning</span>
+                            <span class="tag tag-security">logic</span>
+                        </span>
+                    </div>
+                    <div class="commit-message">
+                        <h4><i class="fas fa-clipboard-list text-accent me-2"></i> Automatización de Inventario / Proceso Logístico</h4>
+                        <p>Proyecto de digitalización logística para una institución educativa. Mi aporte principal fue el análisis técnico y de negocio: levantamiento de requerimientos para gestionar un inventario híbrido (ventas y donaciones) y la elaboración de un plan de trabajo (roadmap) con hitos claros. Diseñé la lógica de base de datos necesaria para resolver la problemática de doble flujo de stock.</p>
+                        <div class="commit-diff">
+                            <div class="diff-stats">
+                                <span class="tag-success me-2">Requirements</span>
+                                <span class="tag-success me-2">DB Logic</span>
+                                <span class="tag-success">Planning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="commit-item" data-hash="d8f1e92">
+                    <div class="commit-hash">fix/automation</div>
+                    <div class="commit-date">Internal Tooling</div>
+                    <div class="commit-branch">
+                        <i class="fas fa-code-branch"></i> hotfix/efficiency
+                        <span class="commit-tags">
+                            <span class="tag tag-warning">scripting</span>
+                            <span class="tag tag-education">rpa</span>
+                        </span>
+                    </div>
+                    <div class="commit-message">
+                        <h4><i class="fas fa-robot text-accent me-2"></i> Automatización de Tareas (RPA Interno)</h4>
+                        <p>Iniciativa personal para el desarrollo de scripts en Python orientados a la automatización de flujos repetitivos en la gestión de reportes. Implementé estas herramientas para agilizar mi flujo de trabajo diario, reduciendo el tiempo de ejecución de tareas manuales administrativas y minimizando la posibilidad de error humano en el procesamiento de datos.</p>
+                        <div class="commit-diff">
+                            <div class="diff-stats">
+                                <span class="tag-warning me-2">Python</span>
+                                <span class="tag-warning me-2">Automation</span>
+                                <span class="tag-warning">Efficiency</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="commit-item" data-hash="e1a2b3c">
+                    <div class="commit-hash">style/frontend</div>
+                    <div class="commit-date">Enero 2026</div>
+                    <div class="commit-branch">
+                        <i class="fas fa-code-branch"></i> design/ui
+                        <span class="commit-tags">
+                            <span class="tag tag-mobile">frontend</span>
+                            <span class="tag tag-cloud">creative</span>
+                        </span>
+                    </div>
+                    <div class="commit-message">
+                        <h4><i class="fas fa-globe text-accent me-2"></i> Portafolio Personal Interactivo</h4>
+                        <p>Diseño y desarrollo de este sitio web personal con estética "Sci-Fi". Este proyecto funciona como mi "laboratorio" para experimentar con tecnologías Frontend, implementando animaciones avanzadas en CSS3 e interactividad con JavaScript. Refleja mi interés por cuidar la experiencia de usuario y la presentación visual, complementando mi perfil principal de Backend.</p>
+                        <div class="commit-diff">
+                            <div class="diff-stats">
+                                <span class="tag-mobile me-2">HTML5/CSS3</span>
+                                <span class="tag-mobile me-2">Web Design</span>
+                                <span class="tag-mobile">Git</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="section-title mb-5"><span class="text-accent">03.</span> Technical Proficiency</h2>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="radar-container">
+                        <canvas id="skillsRadar"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="skills-breakdown">
+                        <div class="skill-category">
+                            <h4><i class="fas fa-cogs text-accent"></i> Backend Development</h4>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 90%" data-skill="90"></div>
+                                <span class="skill-percentage">90%</span>
+                            </div>
+                            <p class="text-muted small">Java, Python, Spring Boot, Microservices, Drools</p>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4><i class="fab fa-aws text-accent"></i> Cloud & DevOps</h4>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 85%" data-skill="85"></div>
+                                <span class="skill-percentage">85%</span>
+                            </div>
+                            <p class="text-muted small">AWS Lambda, ECS, CloudWatch, EventBridge, Serverless</p>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4><i class="fas fa-laptop-code text-accent"></i> Frontend Development</h4>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 75%" data-skill="75"></div>
+                                <span class="skill-percentage">75%</span>
+                            </div>
+                            <p class="text-muted small">React, Angular, React Native, HTML/CSS, Bootstrap</p>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4><i class="fas fa-database text-accent"></i> Databases</h4>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 88%" data-skill="88"></div>
+                                <span class="skill-percentage">88%</span>
+                            </div>
+                            <p class="text-muted small">SQL, PostgreSQL, MySQL, MongoDB, NoSQL, DocumentDB</p>
+                        </div>
+
+                        <div class="skill-category">
+                            <h4><i class="fas fa-project-diagram text-accent"></i> Methodology</h4>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" style="width: 92%" data-skill="92"></div>
+                                <span class="skill-percentage">92%</span>
+                            </div>
+                            <p class="text-muted small">SCRUM, Agile, Git Flow, Jira, Confluence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-padding text-center min-vh-75 d-flex flex-column justify-content-center">
+        <div class="container">
+            <p class="text-accent mb-3">04. ¿Hablamos?</p>
+            <h2 class="display-3 fw-bold text-light mb-4">Terminal de Contacto</h2>
+            
+            <div class="terminal-window mx-auto">
+                <div class="terminal-header">
+                    <span class="terminal-button close"></span>
+                    <span class="terminal-button minimize"></span>
+                    <span class="terminal-button maximize"></span>
+                    <span class="terminal-title">root@adpas:~</span>
+                </div>
+                <div class="terminal-body">
+                    <div id="terminal-output">
+                        <div class="terminal-line">Alexandro Arana - Interactive Terminal v2.0</div>
+                        <div class="terminal-line">Type 'help' for available commands.</div>
+                        <div class="terminal-line">──────────────────────────────────────────────</div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">root@adpas:~$</span>
+                        <input type="text" id="terminal-input" class="terminal-input" autofocus autocomplete="off">
+                        <span class="terminal-cursor">▋</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 terminal-hints">
+                <p class="text-muted">💡 Comandos disponibles: <code>help</code>, <code>contact</code>, <code>linkedin</code>, <code>resume</code>, <code>whoami</code>, <code>clear</code>, <code>projects</code></p>
+            </div>
+            
+            <div class="mt-4 social-icons">
+                <a href="https://www.linkedin.com/in/adpas/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:adpas354@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/PierooAS" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="assets/CV-Alexandro-Arana.pdf" download title="Descargar CV"><i class="fas fa-file-pdf"></i></a>
+            </div>
+        </div>
+        
+        <footer class="mt-auto py-4 text-muted text-small">
+            <p>Diseñado y Construido por Alexandro Arana • 2026</p>
+            <p class="text-accent small">Made with ☕ and lots of &#60;code/&#62;</p>
+        </footer>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
